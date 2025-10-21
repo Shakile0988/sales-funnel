@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{COMPANY_NAME}} - Sales Funnel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero .highlight {
+            background: rgba(255,255,255,0.25);
+            padding: 5px 15px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            transition: all 0.3s;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            background: #f5f5f5;
+        }
+
+        .trust-section {
+            margin-top: 40px;
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* PROBLEM SECTION */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section.dark {
+            background: #f8f9fa;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+            color: #333;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* STATS */
+        .stats-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* CTA SECTION */
+        .cta {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .cta h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        /* TESTIMONIALS */
+        .testimonial {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin: 20px 0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .testimonial-role {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: white;
+            padding: 25px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .faq-item h4 {
+            color: #667eea;
+            margin-bottom: 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .faq-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* CALENDLY CTA */
+        .calendly-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .calendly-section h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .calendly-link {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 20px;
+            transition: all 0.3s;
+        }
+
+        .calendly-link:hover {
+            transform: scale(1.05);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section h2 {
+                font-size: 1.8rem;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>{{HERO_TITLE}} <span class="highlight">{{HERO_HIGHLIGHT}}</span></h1>
+            <p>{{HERO_SUBTITLE}}</p>
+            <a href="#calendly" class="btn">{{HERO_CTA_BUTTON}}</a>
+            <div class="trust-section">
+                <p><strong>{{TRUST_MAIN}}</strong></p>
+                <p>{{TRUST_SUB}}</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM SECTION -->
+    <section class="section dark">
+        <div>
+            <h2>{{PROBLEM_TITLE}}</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>{{PROBLEM_1_TITLE}}</h3>
+                    <p>{{PROBLEM_1_DESC}}</p>
+                </div>
+                <div class="card">
+                    <h3>{{PROBLEM_2_TITLE}}</h3>
+                    <p>{{PROBLEM_2_DESC}}</p>
+                </div>
+                <div class="card">
+                    <h3>{{PROBLEM_3_TITLE}}</h3>
+                    <p>{{PROBLEM_3_DESC}}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION SECTION -->
+    <section class="section">
+        <div>
+            <h2>{{SOLUTION_TITLE}}</h2>
+            <div class="stats-box">
+                <div class="stat-number">{{SOLUTION_STAT_VALUE}}</div>
+                <div class="stat-label">{{SOLUTION_STAT_LABEL}}</div>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <h3>✓ {{SOLUTION_1_SHORT}}</h3>
+                    <p>{{SOLUTION_1}}</p>
+                </div>
+                <div class="card">
+                    <h3>✓ {{SOLUTION_2_SHORT}}</h3>
+                    <p>{{SOLUTION_2}}</p>
+                </div>
+                <div class="card">
+                    <h3>✓ {{SOLUTION_3_SHORT}}</h3>
+                    <p>{{SOLUTION_3}}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MID-PAGE CTA -->
+    <section class="cta">
+        <h2>{{MIDPAGE_CTA_TITLE}}</h2>
+        <p>{{MIDPAGE_CTA_SUBTITLE}}</p>
+        <a href="#calendly" class="btn">{{MIDPAGE_CTA_BUTTON}}</a>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section class="section dark">
+        <h2>{{SOCIAL_PROOF_TITLE}}</h2>
+        <div>
+            <div class="testimonial">
+                <div class="testimonial-text">"{{TESTIMONIAL_1}}"</div>
+                <div class="testimonial-author">- {{TESTIMONIAL_1_NAME}}</div>
+                <div class="testimonial-role">{{TESTIMONIAL_1_ROLE}}</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-text">"{{TESTIMONIAL_2}}"</div>
+                <div class="testimonial-author">- {{TESTIMONIAL_2_NAME}}</div>
+                <div class="testimonial-role">{{TESTIMONIAL_2_ROLE}}</div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-text">"{{TESTIMONIAL_3}}"</div>
+                <div class="testimonial-author">- {{TESTIMONIAL_3_NAME}}</div>
+                <div class="testimonial-role">{{TESTIMONIAL_3_ROLE}}</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+        <h2>{{FAQ_TITLE}}</h2>
+        <div>
+            <div class="faq-item">
+                <h4>{{FAQ_1_Q}}</h4>
+                <p>{{FAQ_1_A}}</p>
+            </div>
+            <div class="faq-item">
+                <h4>{{FAQ_2_Q}}</h4>
+                <p>{{FAQ_2_A}}</p>
+            </div>
+            <div class="faq-item">
+                <h4>{{FAQ_3_Q}}</h4>
+                <p>{{FAQ_3_A}}</p>
+            </div>
+            <div class="faq-item">
+                <h4>{{FAQ_4_Q}}</h4>
+                <p>{{FAQ_4_A}}</p>
+            </div>
+            <div class="faq-item">
+                <h4>{{FAQ_5_Q}}</h4>
+                <p>{{FAQ_5_A}}</p>
+            </div>
+            <div class="faq-item">
+                <h4>{{FAQ_6_Q}}</h4>
+                <p>{{FAQ_6_A}}</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALENDLY SECTION -->
+    <section id="calendly" class="calendly-section">
+        <h2>{{CALENDLY_TITLE}}</h2>
+        <p>{{CALENDLY_SUBTITLE}}</p>
+        <p style="font-size: 0.9rem; opacity: 0.8;">{{CALENDLY_BADGE}}</p>
+        <a href="{{CALENDLY_URL}}" class="calendly-link" target="_blank">Book Your Call</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 {{COMPANY_NAME}}. All rights reserved.</p>
+    </footer>
+</body>
+</html>
